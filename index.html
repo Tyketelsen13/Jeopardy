@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Jeopardy</title>
+  <link href="https://fonts.googleapis.com/css?family=Copse&display=swap"
+        rel="stylesheet">
+  <link rel="stylesheet" href="jeopardy.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Jeopardy!</h1>
+      <div class="score-display">
+        Score: $<span id="score">0</span>
+      </div>
+    </header>
+
+    <div id="loading-view">
+      <div class="loading-spinner"></div>
+      <p>Loading Questions...</p>
+    </div>
+
+    <div id="jeopardy-board">
+      <table id="game-table">
+        <thead>
+          <!-- Categories will be added here -->
+        </thead>
+        <tbody>
+          <!-- Questions will be added here -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="controls">
+      <button id="start-button" class="btn btn-primary">Start New Game</button>
+    </div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <h2>🎉 Game Over! 🎉</h2>
+        <p class="final-score-label">Final Score:</p>
+        <p class="final-score-value">$<span id="final-score">0</span></p>
+        <button id="reset-button" class="btn btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script src="https://unpkg.com/jquery"></script>
+<script src="https://unpkg.com/axios/dist/axios.js"></script>
+<script src="https://unpkg.com/lodash"></script>
+<script src="jeopardy.js"></script>
+
+</body>
+</html>

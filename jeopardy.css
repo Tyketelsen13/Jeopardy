@@ -1,0 +1,342 @@
+/* Jeopardy Game - Professional Portfolio Style */
+
+:root {
+  --jeopardy-blue: #060ce9;
+  --jeopardy-gold: #d4af37;
+  --dark-blue: #0a0080;
+  --light-blue: #115ff4;
+  --success-green: #28a200;
+  --white: #ffffff;
+  --black: #000000;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Copse', 'Arial', sans-serif;
+  background: linear-gradient(135deg, var(--dark-blue) 0%, var(--jeopardy-blue) 100%);
+  min-height: 100vh;
+  color: var(--white);
+  padding: 20px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+h1 {
+  color: var(--jeopardy-gold);
+  font-size: clamp(40px, 8vw, 80px);
+  font-weight: bold;
+  text-shadow: 
+    3px 3px 0 var(--black),
+    -1px -1px 0 var(--black),
+    1px -1px 0 var(--black),
+    -1px 1px 0 var(--black),
+    4px 4px 10px var(--shadow);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.score-display {
+  background: var(--jeopardy-gold);
+  color: var(--dark-blue);
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  display: inline-block;
+  box-shadow: 0 4px 15px var(--shadow);
+  border: 3px solid var(--white);
+}
+
+#score {
+  font-size: 32px;
+  color: var(--dark-blue);
+}
+
+/* Game Board */
+#jeopardy-board {
+  margin: 30px auto;
+  overflow-x: auto;
+}
+
+#game-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px;
+  background: transparent;
+}
+
+#game-table thead th {
+  background: var(--jeopardy-blue);
+  color: var(--white);
+  padding: 20px;
+  font-size: clamp(14px, 2vw, 20px);
+  text-transform: uppercase;
+  border: 3px solid var(--jeopardy-gold);
+  border-radius: 5px;
+  box-shadow: 0 4px 10px var(--shadow);
+  min-width: 120px;
+  font-weight: bold;
+}
+
+#game-table tbody td {
+  background: var(--jeopardy-blue);
+  color: var(--jeopardy-gold);
+  padding: 40px 20px;
+  text-align: center;
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: bold;
+  border: 3px solid var(--jeopardy-gold);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px var(--shadow);
+  min-height: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+#game-table tbody td:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  background: var(--light-blue);
+}
+
+#game-table tbody td.showing-question {
+  background: var(--dark-blue);
+  color: var(--white);
+  font-size: clamp(12px, 1.8vw, 18px);
+  padding: 20px;
+  cursor: pointer;
+}
+
+#game-table tbody td.showing-answer {
+  background: var(--success-green);
+  color: var(--white);
+  font-size: clamp(12px, 1.8vw, 18px);
+  padding: 20px;
+  cursor: default;
+  animation: correctAnswer 0.5s ease;
+}
+
+@keyframes correctAnswer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Buttons */
+.controls {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.btn-primary {
+  background: var(--jeopardy-gold);
+  color: var(--dark-blue);
+  border: 3px solid var(--white);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow);
+  background: #f4c842;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+/* Loading View */
+#loading-view {
+  display: none;
+  text-align: center;
+  padding: 60px;
+  background: rgba(6, 12, 233, 0.8);
+  border-radius: 15px;
+  margin: 30px auto;
+  max-width: 400px;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+#loading-view.active {
+  display: block;
+}
+
+.loading-spinner {
+  border: 8px solid rgba(255, 255, 255, 0.3);
+  border-top: 8px solid var(--jeopardy-gold);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#loading-view p {
+  font-size: 24px;
+  color: var(--white);
+  font-weight: bold;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: linear-gradient(135deg, var(--jeopardy-blue) 0%, var(--dark-blue) 100%);
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  border: 5px solid var(--jeopardy-gold);
+  box-shadow: 0 10px 50px var(--shadow);
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  color: var(--jeopardy-gold);
+  font-size: 42px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.final-score-label {
+  font-size: 24px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.final-score-value {
+  font-size: 56px;
+  font-weight: bold;
+  color: var(--jeopardy-gold);
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px var(--shadow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  #game-table {
+    border-spacing: 4px;
+  }
+
+  #game-table thead th {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  #game-table tbody td {
+    padding: 20px 10px;
+    font-size: 18px;
+  }
+
+  .score-display {
+    padding: 10px 20px;
+    font-size: 20px;
+  }
+
+  #score {
+    font-size: 24px;
+  }
+
+  .modal-content {
+    padding: 30px;
+  }
+
+  .modal-content h2 {
+    font-size: 32px;
+  }
+
+  .final-score-value {
+    font-size: 42px;
+  }
+}
+
+/* Accessibility */
+.btn:focus,
+#game-table tbody td:focus {
+  outline: 3px solid var(--jeopardy-gold);
+  outline-offset: 3px;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .controls,
+  .modal {
+    display: none;
+  }
+}
